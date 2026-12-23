@@ -74,10 +74,13 @@
   var tomorrow=TEASERS[(today.getDate())%TEASERS.length];
   var claimed=false; try{claimed=localStorage.getItem('shopDaily')===key;}catch(e){}
   var card=document.createElement('div');
-  card.style.cssText='position:fixed;left:10px;bottom:14px;z-index:9997;background:rgba(255,253,248,.97);border:2px solid #f0dcc0;border-radius:16px;padding:10px 14px;font-size:13px;max-width:72vw;box-shadow:0 2px 10px rgba(0,0,0,.12)';
-  card.innerHTML='<b>明日上新：'+tomorrow+'</b><br><span style="color:#8a6f56">关注作者，上新第一时间玩到</span> '
-    +'<button id="dailyBtn" style="margin-left:6px;padding:5px 12px;border-radius:999px;background:#e8804a;color:#fff">'+(claimed?'已签到 ✓':'签到 +20🪙')+'</button>';
+  card.style.cssText='position:fixed;left:10px;top:64px;z-index:9997;background:rgba(255,253,248,.95);border:2px solid #f0dcc0;border-radius:999px;padding:6px 8px 6px 12px;font-size:12px;max-width:78vw;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px';
+  card.innerHTML='<span>明日上新 <b>'+tomorrow+'</b></span>'
+    +'<button id="dailyBtn" style="padding:4px 10px;border-radius:999px;background:#e8804a;color:#fff;border:none;white-space:nowrap">'+(claimed?'已签到 ✓':'签到 +20🪙')+'</button>'
+    +'<button id="dailyClose" style="padding:2px 6px;border-radius:999px;background:transparent;color:#8a6f56;border:none">✕</button>';
   document.body.appendChild(card);
+  card.querySelector('#dailyClose').onclick=function(){card.remove();};
+  setTimeout(function(){ if(card.parentNode && !claimed) card.style.opacity='.85'; },4000);
   card.querySelector('#dailyBtn').onclick=function(){
     if(claimed){followAuthor();return;}
     claimed=true; try{localStorage.setItem('shopDaily',key);}catch(e){}
