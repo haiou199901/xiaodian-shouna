@@ -73,20 +73,22 @@
   var today=new Date(); var key=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
   var tomorrow=TEASERS[(today.getDate())%TEASERS.length];
   var claimed=false; try{claimed=localStorage.getItem('shopDaily')===key;}catch(e){}
-  var card=document.createElement('div');
-  card.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:48px;z-index:9997;background:rgba(255,253,248,.95);border:2px solid #f0dcc0;border-radius:999px;padding:6px 8px 6px 12px;font-size:12px;max-width:78vw;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px';
-  card.innerHTML='<span>明日上新 <b>'+tomorrow+'</b></span>'
-    +'<button id="dailyBtn" style="padding:4px 10px;border-radius:999px;background:#e8804a;color:#fff;border:none;white-space:nowrap">'+(claimed?'已签到 ✓':'签到 +20🪙')+'</button>'
-    +'<button id="dailyClose" style="padding:2px 6px;border-radius:999px;background:transparent;color:#8a6f56;border:none">✕</button>';
-  document.body.appendChild(card);
-  card.querySelector('#dailyClose').onclick=function(){card.remove();};
-  setTimeout(function(){ if(card.parentNode && !claimed) card.style.opacity='.85'; },4000);
-  card.querySelector('#dailyBtn').onclick=function(){
-    if(claimed){followAuthor();return;}
-    claimed=true; try{localStorage.setItem('shopDaily',key);}catch(e){}
-    try{ var d=JSON.parse(localStorage.getItem('xiaodian-decor')||'null')||{coins:50,owned:{},equipped:{}}; d.coins=(d.coins|0)+20; localStorage.setItem('xiaodian-decor',JSON.stringify(d)); var cc=document.getElementById('coinCount'); if(cc)cc.textContent=d.coins; }catch(e){}
-    this.textContent='已签到 ✓'; toast('签到成功 +20🪙 明天还有新货架，记得回来');
-  };
+  if(!claimed){
+    var card=document.createElement('div');
+    card.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:48px;z-index:9997;background:rgba(255,253,248,.95);border:2px solid #f0dcc0;border-radius:999px;padding:6px 8px 6px 12px;font-size:12px;max-width:78vw;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px';
+    card.innerHTML='<span>明日上新 <b>'+tomorrow+'</b></span>'
+      +'<button id="dailyBtn" style="padding:4px 10px;border-radius:999px;background:#e8804a;color:#fff;border:none;white-space:nowrap">'+(claimed?'已签到 ✓':'签到 +20🪙')+'</button>'
+      +'<button id="dailyClose" style="padding:2px 6px;border-radius:999px;background:transparent;color:#8a6f56;border:none">✕</button>';
+    document.body.appendChild(card);
+    card.querySelector('#dailyClose').onclick=function(){card.remove();};
+    setTimeout(function(){ if(card.parentNode && !claimed) card.style.opacity='.85'; },4000);
+    card.querySelector('#dailyBtn').onclick=function(){
+      if(claimed){followAuthor();return;}
+      claimed=true; try{localStorage.setItem('shopDaily',key);}catch(e){}
+      try{ var d=JSON.parse(localStorage.getItem('xiaodian-decor')||'null')||{coins:50,owned:{},equipped:{}}; d.coins=(d.coins|0)+20; localStorage.setItem('xiaodian-decor',JSON.stringify(d)); var cc=document.getElementById('coinCount'); if(cc)cc.textContent=d.coins; }catch(e){}
+      this.textContent='已签到 ✓'; setTimeout(function(){card.style.display='none';},1200); toast('签到成功 +20🪙 明天还有新货架，记得回来');
+    };
+  }
   /* 过关后：上榜 + 关注/赞赏引导 */
   var resultEl=document.getElementById('result');
   if(resultEl && window.MutationObserver){
